@@ -1,0 +1,15 @@
+# --- Environment / secrets ---
+.env
+
+# --- Python ---
+__pycache__/
+
+# --- Virtual environments ---
+venv/
+
+# --- Chroma / vector store persistence ---
+chroma_db/
+*.sqlite3
+
+# --- Model / cache downloads (sentence-transformers, HF, etc.) ---
+.cache/
