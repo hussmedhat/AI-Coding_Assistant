@@ -24,7 +24,7 @@ Every message is first classified by intent — **explain existing code** or **g
 
 ```
                               ┌─────────────────────┐
-                              │      User Query       │
+                              │      User Query      │
                               └──────────┬───────────┘
                                          │
                               ┌──────────▼───────────┐
@@ -34,31 +34,31 @@ Every message is first classified by intent — **explain existing code** or **g
                     EXPLAIN_CODE     │         │     GENERATE_CODE
                          ┌───────────┘         └───────────┐
                          ▼                                 ▼
-              ┌────────────────────┐          ┌─────────────────────────┐
-              │   Direct LLM call   │          │   Retrieve from Chroma   │
-              │   (no RAG, ever)    │          │      (top-k search)      │
-              └──────────┬──────────┘          └────────────┬────────────┘
+              ┌────────────────────┐            ┌─────────────────────────┐
+              │   Direct LLM call   │           │   Retrieve from Chroma  │
+              │   (no RAG, ever)    │           │      (top-k search)     │
+              └──────────┬──────────┘           └────────────┬────────────┘
                          │                                   ▼
-                         │                     ┌─────────────────────────┐
-                         │                     │   Relevance Evaluator    │
-                         │                     │        (LLM check)       │
-                         │                     └──────┬─────────┬─────────┘
-                         │                   relevant │         │ not relevant
+                         │                      ┌─────────────────────────┐
+                         │                      │   Relevance Evaluator   │
+                         │                      │        (LLM check)      │
+                         │                      └──────┬─────────┬─────────┘
+                         │                   relevant  │         │ not relevant
                          │                             ▼         ▼
-                         │                  ┌──────────────┐  ┌────────────────────┐
-                         │                  │  Generate +   │  │   Ask user to teach  │
-                         │                  │  Execute code │  │   it the solution     │
-                         │                  └──────┬───────┘  └──────────┬─────────┘
-                         │                          │                     │
-                         │                          │                     ▼
-                         │                          │        ┌─────────────────────────┐
-                         │                          │        │  Embed & store in Chroma  │
-                         │                          │        │  (knowledge base grows)   │
-                         │                          │        └─────────────────────────┘
+                         │                    ┌──────────────┐  ┌────────────────────┐
+                         │                    │  Generate +  │  │  Ask user to teach │
+                         │                    │  Execute code│  │   it the solution  │
+                         │                    └──────┬───────┘  └──────────┬─────────┘
+                         │                           │                     │
+                         │                           │                     ▼
+                         │                           │         ┌─────────────────────────┐
+                         │                           │         │  Embed & store in Chroma│
+                         │                           │         │  (knowledge base grows) │
+                         │                           │         └─────────────────────────┘
                          └──────────────┬────────────┘
                                         ▼
                               ┌──────────────────┐
-                              │   Final Response   │
+                              │   Final Response │
                               └──────────────────┘
 ```
 
