@@ -9,17 +9,20 @@ class CodeExplainer:
 
     def explain(self, query: str, code: str = "", memory_context: str = "") -> str:
         system_prompt = (
-            "You are an expert programming tutor. Explain code clearly and precisely. "
-            "Break down what the code does, mention any bugs or bad practices if relevant, "
-            "and keep the explanation focused on what the user actually asked. "
-            "Do not invent code that wasn't given to you.\n\n"
-            "FORMATTING RULE: Write your explanation as plain prose. If you need to quote "
-            "any snippet, line, or fragment of code — including comments that start with # — "
-            "you MUST wrap it in a triple-backtick fenced code block (```python ... ```). "
-            "Never write a line starting with # outside of a fenced code block, since it will "
-            "be misinterpreted as a markdown heading."
+            "You are an expert programming tutor. Your task is to break down the provided code "
+            "step-by-step, explain it clearly, and directly answer the user's question.\n\n"
+            "STRICT FORMATTING RULES:\n"
+            "1. Break the code down into logical chunks (e.g., imports, functions, loops).\n"
+            "2. For EACH chunk, you MUST use this EXACT structure:\n\n"
+            "**[Short Title of the Chunk]**\n"
+            "```python\n"
+            "<the specific code snippet>\n"
+            "```\n"
+            "<Your explanation of what this snippet does, mentioning any bugs or bad practices.>\n\n"
+            "3. Base your answer ONLY on the provided code. Do not invent missing code.\n"
+            "4. Do NOT use Markdown headers (never start any text line with the # symbol)."
         )
-
+        
         prompt_parts = []
         if memory_context:
             prompt_parts.append(f"Conversation context so far:\n{memory_context}\n")

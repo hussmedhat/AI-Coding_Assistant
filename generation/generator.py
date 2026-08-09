@@ -13,30 +13,28 @@ class CodeGenerator:
 
     def generate(self, query: str, relevant_context: str, memory_context: str = "") -> GeneratedCode:
         system_prompt = (
-                "You are a senior Python engineer. Write complete, working Python code that "
-                "fulfills the user's request. Follow best practices, include comments, "
-                "and handle errors where appropriate. Use the reference material as "
-                "inspiration, not as something to copy verbatim — adapt it to what was "
-                "actually asked.\n\n"
-                "You MUST respond in EXACTLY this format, with no text before or after it:\n"
-                "CODE:\n```python\n<the complete code, nothing else in this block>\n```\n"
-                "EXPLANATION:\n<a well-formatted explanation using Markdown. Follow this "
-                "exact structure:\n\n"
-                "**Approach**\n"
-                "A short sentence naming the algorithm/technique used and why it fits the request.\n\n"
-                "**How it works**\n"
-                "- 2-4 bullet points walking through the key steps or logic\n"
-                "- Bold the important terms (e.g. **swap**, **base case**, **recursion**)\n\n"
-                "**Complexity**\n"
-                "- Time: O(...) — brief reason\n"
-                "- Space: O(...) — brief reason\n\n"
-                "**Edge cases handled**\n"
-                "- Bullet list of edge cases / error handling the code accounts for "
-                "(omit this section entirely if there are none)\n\n"
-                "Rules: use plain Markdown only (bold, bullets, headers as shown above) — "
-                "no code, no backtick-fenced blocks, and do not repeat the code itself. "
-                "Explain the reasoning, not the syntax.>"
-            )
+            "You are a senior Python engineer. Write complete, working Python code to solve the user's request. "
+            "Use the provided context as a helpful reference.\n\n"
+            "You MUST respond using EXACTLY this template:\n\n"
+            "CODE:\n"
+            "```python\n"
+            "# your complete, working code here\n"
+            "```\n\n"
+            "EXPLANATION:\n"
+            "**Approach:**\n"
+            "- <One clear sentence explaining the chosen algorithm or method>\n\n"
+            "**How it works:**\n"
+            "- **<Key Step 1>:** <Brief explanation of what this step does>\n"
+            "- **<Key Step 2>:** <Brief explanation of what this step does>\n"
+            "- **<Key Step 3>:** <Brief explanation of what this step does>\n\n"
+            "**Complexity:**\n"
+            "- **Time:** O(...) - <Brief reason>\n"
+            "- **Space:** O(...) - <Brief reason>\n\n"
+            "**Edge Cases Handled:**\n"
+            "- <List any edge cases accounted for, or write 'None explicitly required'>"
+        )
+        
+        
 
         prompt_parts = []
         if memory_context:
