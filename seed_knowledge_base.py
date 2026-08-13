@@ -4,7 +4,7 @@
 
 from datasets import load_dataset
 
-import config
+import shared.config as config
 from rag.embedder import Embedder
 from rag.vector_store import VectorStore
 

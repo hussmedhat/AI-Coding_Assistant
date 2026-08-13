@@ -5,6 +5,9 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+BACKEND_HOST = "127.0.0.1"
+BACKEND_PORT = 8500
+
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
 LLM_MODEL = "openrouter/free"
 

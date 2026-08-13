@@ -8,3 +8,10 @@ chromadb
 sentence-transformers
 datasets
 python-dotenv
+fastapi
+uvicorn[standard]
+python-multipart
+faster-whisper
+streamlit-mic-recorder
+pandas
+requests
